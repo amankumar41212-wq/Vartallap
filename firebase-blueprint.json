@@ -1,0 +1,389 @@
+{
+  "entities": {
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Strictly isolated private user record containing PII such as email.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 254,
+          "description": "User email address isolated from public directory."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when user account was initialized."
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Private per-user app preferences stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"],
+          "maxLength": 10
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["theme", "updatedAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public profile visible in the Vartallap people directory.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public display name."
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Unique lowercase handle for direct lookup."
+        },
+        "bio": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Short status or bio line."
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Avatar URL."
+        },
+        "discoverable": {
+          "type": "boolean",
+          "description": "Whether the profile appears in directory searches."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last profile update server timestamp."
+        }
+      },
+      "required": ["uid", "displayName", "handle", "bio", "photoURL", "discoverable", "updatedAt"]
+    },
+    "HandleReservation": {
+      "title": "HandleReservation",
+      "description": "Maps a unique lowercase handle to a user UID.",
+      "type": "object",
+      "properties": {
+        "handle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["handle", "uid", "updatedAt"]
+    },
+    "UserChat": {
+      "title": "UserChat",
+      "description": "Per-user inbox summary card for fast real-time chat list rendering.",
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "group"],
+          "maxLength": 10
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "peerUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "peerHandle": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "peerPhoto": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "unreadCount": {
+          "type": "integer"
+        },
+        "muted": {
+          "type": "boolean"
+        },
+        "archived": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "conversationId",
+        "type",
+        "title",
+        "peerUid",
+        "peerHandle",
+        "peerPhoto",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageAt",
+        "unreadCount",
+        "muted",
+        "archived",
+        "updatedAt"
+      ]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Canonical conversation room document.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["direct", "group"],
+          "maxLength": 10
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdBy": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "memberCount": {
+          "type": "integer"
+        },
+        "lastMessageText": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastMessageAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "title",
+        "createdBy",
+        "memberCount",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ConversationMember": {
+      "title": "ConversationMember",
+      "description": "Membership subcollection acting as Master Gate for conversation access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin", "member"],
+          "maxLength": 10
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "handle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 30,
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "joinedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "lastReadAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "displayName", "handle", "photoURL", "joinedAt", "lastReadAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Individual message inside a conversation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "senderPhoto": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "replyToId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "replyToPreview": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "edited": {
+          "type": "boolean"
+        },
+        "deleted": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderId",
+        "senderName",
+        "senderPhoto",
+        "text",
+        "replyToId",
+        "replyToPreview",
+        "edited",
+        "deleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/PrivateUserInfo" },
+      "description": "Private PII record isolated per user."
+    },
+    "/users/{userId}/private/preferences": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Private user appearance preferences."
+    },
+    "/directory/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public user directory for discovering contacts."
+    },
+    "/handles/{handle}": {
+      "schema": { "$ref": "#/entities/HandleReservation" },
+      "description": "Unique handle-to-UID reservation registry."
+    },
+    "/users/{userId}/chats/{conversationId}": {
+      "schema": { "$ref": "#/entities/UserChat" },
+      "description": "User's personal conversation inbox list."
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Canonical conversation metadata."
+    },
+    "/conversations/{conversationId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/ConversationMember" },
+      "description": "Subcollection of conversation participants for Master Gate access control."
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Subcollection of messages within a conversation."
+    }
+  }
+}
